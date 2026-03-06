@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RoomManagementService } from '../../services/roomManagement.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-new-room-page',
@@ -8,8 +10,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
     imports: [ReactiveFormsModule]
 })
 export class NewRoomPageComponent{
-    fb = inject(FormBuilder);
+    private fb = inject(FormBuilder);
+    private roomManagementService = inject(RoomManagementService);
     submitted = false;
+
 
     newRoomForm = this.fb.group({
         createdBy: ['', Validators.required],
@@ -26,11 +30,29 @@ export class NewRoomPageComponent{
     onSubmit() {
         this.submitted = true;
 
-        if (this.newRoomForm.valid) {
-            console.log('Form Submitted!', this.newRoomForm.value);
-        } else {
+        if (!this.newRoomForm.valid) {
             this.newRoomForm.markAllAsTouched();
             console.log('Form is invalid');
+        } 
+
+        const roomData = {
+            name: this.newRoomForm.value.roomName!,
+            password: this.newRoomForm.value.roomPassword!,
+            amountOfPlayers: this.newRoomForm.value.playersAmount!,
+            players: [this.newRoomForm.value.createdBy!],
+        }
+
+        try{
+            this.roomManagementService.CreateRoom(roomData)
+            .then((result) => {
+                if(result) {
+                    console.log('Room created successfully');
+                }
+            }).catch((error) => {
+                console.error('Error creating room:', error);
+            });
+        } catch (error) {
+            console.error('Error creating room:', error);
         }
     }
 }
