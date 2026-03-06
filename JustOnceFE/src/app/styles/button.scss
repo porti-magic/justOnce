@@ -1,0 +1,27 @@
+@use './theme';
+
+button {
+    margin: 0.5rem;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+
+    &.primary {
+        background-color: theme.$primary-color;
+    }
+
+    &.secondary {
+        background-color: theme.$secondary-color;
+    }
+
+    &.error {
+        background-color: theme.$error-color;
+    }
+
+    &.success {
+        background-color: theme.$success-color;
+    }
+}

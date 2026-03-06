@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles */
+@use './app/styles/button';
+@use './app/styles/input';
+
+*{
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+   
+

@@ -1,0 +1,13 @@
+@use './theme';
+
+input{
+    margin: 0.5rem;
+    font-size: 16px;
+    padding: 0.25rem 0.5rem;
+
+    &.invalid{
+        border-color: theme.$error-color;
+        border-style: solid;
+        background-color: rgba(theme.$error-color, 0.1);
+    }
+}
