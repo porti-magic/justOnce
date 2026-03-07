@@ -18,7 +18,7 @@ export class RoomManagementService {
         return true;
     }
 
-    CreateRoom(room: Partial<room>): Promise<boolean> {
+    async CreateRoom(room: Partial<room>): Promise<boolean> {
         if(!room.name)
             throw new Error("Room name is required");
         if(!room.password)
@@ -30,13 +30,49 @@ export class RoomManagementService {
 
         return new Promise(async (resolve, reject) => {
             const isAvailable = await this.AvailableRoomName(room.name!);
-            if(isAvailable) {
-                const roomRef = doc(this._firestore, 'rooms', room.name!);
-                await setDoc(roomRef, room);
-                resolve(true);
-            } else {
-                reject(false);
+            if(!isAvailable){
+                reject('nameUsed');
+                return;
             }
+
+            const roomRef = doc(this._firestore, 'rooms', room.name!);
+            await setDoc(roomRef, room);
+            resolve(true);
+        });
+    }
+
+    async ConnectToRoom(room: Partial<room>): Promise<boolean> {
+        if(!room.name)
+            throw new Error("Room name is required");
+        if(!room.password)
+            throw new Error("Room password is required");
+        if(!room.players || room.players.length === 0)
+            throw new Error("Room players are required");
+
+        return new Promise(async (resolve, reject) => {
+            
+            const isAvailable = await this.AvailableRoomName(room.name!);
+            if(isAvailable){
+                reject('roomNotFound');
+                return;
+            }
+
+            const docRef = doc(this._firestore, 'rooms', room.name!);
+            const docSnap = await getDoc(docRef);
+            const data = docSnap.data() ?? {};
+
+            if(data['password'] !== room.password){
+                reject('wrongPassword');
+                return;
+            }
+
+            if(data['players']?.includes(room.players![0])){
+                reject('playerNameTaken');
+                return;
+            }
+
+            await setDoc(docRef, { players: [...data['players'], ...room.players!] }, { merge: true });
+            resolve(true);
         });
     }
 }

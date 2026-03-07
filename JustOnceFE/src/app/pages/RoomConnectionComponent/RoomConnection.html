@@ -1,0 +1,33 @@
+<h1>
+    {{ isCreatingRoom ? 'Crear nueva sala' : 'Conectarse a una sala' }}
+</h1>
+
+<form [formGroup]="newRoomForm" (ngSubmit)="onSubmit()">
+    <label hidden for="createdBy">Nombre del juegador</label>
+    <input id="createdBy" type="text" formControlName="createdBy" placeholder="Tu nombre" [class.invalid]="isControlInvalid('createdBy')" />
+    <p class="invalid-input-message" [hidden]="!isControlInvalid('createdBy')">Tu nombre es necesario</p>
+    <p class="invalid-input-message" [hidden]="!playerNameTaken()">El nombre de usuario ya esta en uso</p>
+    
+    <label hidden for="roomName">Nombre de la sala</label>
+    <input id="roomName" type="text" formControlName="roomName" placeholder="Nombre de la sala" [class.invalid]="isControlInvalid('roomName')" />
+    <p class="invalid-input-message" [hidden]="!isControlInvalid('roomName')">El nombre de la sala es necesario</p>
+    <p class="invalid-input-message" [hidden]="!usedName()">El nombre de la sala ya está en uso</p>
+    <p class="invalid-input-message" [hidden]="!roomNotFound()">La sala no se encontró</p>
+    
+    <label hidden for="roomPassword">Contraseña de la sala:</label>
+    <input id="roomPassword" type="password" formControlName="roomPassword" [placeholder]="isCreatingRoom ? 'Crea una contraseña' : 'Introduce la contraseña'" [class.invalid]="isControlInvalid('roomPassword')" />
+    <p class="invalid-input-message" [hidden]="!isControlInvalid('roomPassword')">La contraseña de la sala es necesaria</p>
+    <p class="invalid-input-message" [hidden]="!invalidPassword()">La contraseña de la sala es incorrecta</p>
+
+    @if(isCreatingRoom){
+        <div class="players-amount-input" [hidden]="!isCreatingRoom">
+            <label for="playersAmount">Numero de jugadores</label>
+            <input id="playersAmount" type="number" formControlName="playersAmount" [class.invalid]="isControlInvalid('playersAmount')"/> 
+        </div>
+        <p class="invalid-input-message" [hidden]="!isCreatingRoom || !isControlInvalid('playersAmount')">La cantidad de jugadores es necesaria</p>
+    }
+    
+    
+    
+    <button class="primary" type="submit">{{ isCreatingRoom ? 'Crear Sala' : 'Entrar a Sala' }}</button>
+</form>

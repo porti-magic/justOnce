@@ -15,6 +15,6 @@ export class MainPageComponent {
     }
 
     onConnectToRoom() {
-        console.log("Connecting to room");
+        this.router.navigate(['/connect']);
     }
 }

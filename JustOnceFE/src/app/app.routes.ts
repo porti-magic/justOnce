@@ -7,6 +7,12 @@ export const routes: Routes = [
     },
     {
         path: 'new-room',
-        loadComponent: () => import('./pages/newRoomPage/newRoomPage.component').then(m => m.NewRoomPageComponent)
-    }
+        loadComponent: () => import('./pages/RoomConnectionComponent/RoomConnection.component').then(m => m.RoomConnectionComponent),
+        data: { isCreatingRoom: true }
+    },
+    {
+        path: 'connect',
+        loadComponent: () => import('./pages/RoomConnectionComponent/RoomConnection.component').then(m => m.RoomConnectionComponent),
+        data: { isCreatingRoom: false }
+    },
 ];
